@@ -1,0 +1,31 @@
+# 8 Write a program to implement interval scheduling.
+
+
+def interval_scheduling(intervals):
+    # Step 1: Sort intervals by their finishing time
+    intervals.sort(key=lambda x: x[1])
+
+    selected = []
+    last_end = float('-inf')
+
+    # Step 2: Select intervals greedily
+    for start, end in intervals:
+        if start >= last_end:
+            selected.append((start, end))
+            last_end = end
+
+    return selected
+
+
+# Example intervals (you can replace these)
+intervals = [(1, 4), (3, 5), (0, 6), (5, 7), (3, 9), (5, 9), (6, 10), (8, 11)]
+
+print("Given intervals:")
+for i in intervals:
+    print(i)
+
+result = interval_scheduling(intervals)
+
+print("\nSelected intervals (maximum non-overlapping):")
+for r in result:
+    print(r)
